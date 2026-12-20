@@ -5,45 +5,6 @@ title: Key figures
 All numbers are from the report's locked test sets (256 layouts per scene).
 
 ```figure
-id: coverage
-type: plane
-tag: vertical coverage
-title: At a wall, the sonar's 20° fan covers a thin band; the camera covers the window
-subtitle: "Side view. Vehicle at the origin, wall ahead with a 1.6 m window."
-equal: true
-xrange: [-1, 11]
-yrange: [-5.5, 5.5]
-xlabel: 'x^b\ (\mathrm m)'
-ylabel: 'z\ (\mathrm m,\ \text{up})'
-max_width: 640
-controls:
-  - {name: W, label: Distance to wall, unit: m, min: 1, max: 10, step: 0.1, value: 4}
-  - {name: dz, label: Window offset, unit: m, min: -3.5, max: 3.5, step: 0.1, value: 2}
-derived:
-  sb: "W*tan(rad(10))"
-  cb: "W*tan(rad(29.35))"
-  wl: "dz - 0.8"
-  wh: "dz + 0.8"
-marks:
-  - {kind: polygon, points: [[0, 0], [W, "W*tan(rad(29.35))"], [W, "-W*tan(rad(29.35))"]], cls: muted faint}
-  - {kind: polygon, points: [[0, 0], [W, sb], [W, "-sb"]], cls: hl hatch}
-  - {kind: polygon, points: [[W, -5.5], ["W + 0.25", -5.5], ["W + 0.25", wl], [W, wl]], cls: ink}
-  - {kind: polygon, points: [[W, wh], ["W + 0.25", wh], ["W + 0.25", 5.5], [W, 5.5]], cls: ink}
-  - {kind: line, from: ["W + 0.6", wl], to: ["W + 0.6", wh], cls: hl thick, label: 'window', label_pos: 0.5, label_off: [8, 0], label_anchor: start}
-  - {kind: point, at: [0, 0], shape: square, size: 4, cls: ink, label: 'BlueROV2', label_off: [0, 20]}
-  - {kind: line, from: ["0.8*W", "0.4*sb"], to: ["0.55*W", 3.6], cls: hl thin}
-  - {kind: text, at: ["0.55*W - 0.1", 3.95], tex: '\text{FLS}\ \pm 10^\circ', anchor: end, cls: hl}
-  - {kind: line, from: ["0.7*W", "-0.55*cb"], to: ["0.55*W", -3.6], cls: ink thin}
-  - {kind: text, at: ["0.55*W - 0.1", -4.1], tex: '\text{camera}\ \pm 29.35^\circ', anchor: end}
-readouts:
-  - {label: "Sonar band at the wall", expr: "2*sb", unit: m, digits: 2}
-  - {label: "Window seen by sonar", expr: "100*max(0, min(wh, sb) - max(wl, -sb))/1.6", unit: "%", digits: 0}
-  - {label: "Window seen by camera", expr: "if(W > 10, 0, 100*max(0, min(wh, cb) - max(wl, -cb))/1.6)", unit: "%", digits: 0}
-source: "Sensor geometry from the report, §4.3"
-caption: "Move the window up or down. Within about a metre of the vehicle's depth, both sensors see it. Offset by 2 m, the sonar reads the wall as solid while the camera still sees the opening. This is the walls scene in one picture."
-```
-
-```figure
 id: walls
 type: vbar
 tag: walls
