@@ -68,9 +68,9 @@ a.card:hover{border-color:var(--signal);transform:translateY(-1px)}
 .pimgs img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:8px;border:1px solid var(--rule);background:var(--canvas)}
 .pimgs.one{grid-template-columns:minmax(0,1fr)}
 .pimgs.one img{max-height:460px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:44px;align-items:start}
-.hero-grid .portrait{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;margin-top:40px}
-@media (max-width:760px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-grid .portrait{max-width:200px;margin-top:24px;order:-1}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:44px;align-items:start}
+.hero-grid .portrait{width:100%;height:auto;border-radius:10px;margin-top:40px}
+@media (max-width:760px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-grid .portrait{max-width:240px;margin-top:24px;order:-1}}
 .top a.brand{display:inline-flex;align-items:center;gap:10px}
 .top .logo{width:28px;height:28px;object-fit:contain}
 .pimgs a{display:block;min-width:0}
