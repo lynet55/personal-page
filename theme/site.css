@@ -147,3 +147,27 @@ body.lb-open{overflow:hidden}
 .st-group{fill:none;stroke:#dbe3ec;stroke-width:1;stroke-dasharray:none}
 .st-glabel,.st-s,.st-note,.st-shape{font-family:var(--sans)!important;letter-spacing:0;fill:#8a97a8}
 .stat-s{font-family:var(--sans)!important;font-size:12px;letter-spacing:0}
+
+/* closer to the reference: grey card panel, mono ticks, legend below, small grey caption */
+.plate{background:#f7f7f7!important;padding:28px 32px 24px;border-radius:8px}
+.fig{border-top:0;padding-top:0}
+.ftitle{font-family:var(--sans);font-size:17px;line-height:24px;font-weight:500;letter-spacing:0}
+.fsub{font-size:14px}
+.g-grid{stroke:rgba(0,0,0,.07)}
+.g-base{stroke:rgba(7,19,14,.2)}
+.g-tick{font-family:var(--mono)!important;font-size:11px;fill:#838987}
+.g-axis{fill:#626262}
+.legend{order:9;justify-content:center;margin:14px 0 0;font-size:12.5px;color:#626262}
+.fsrc{display:none}
+figcaption{font-size:13px;line-height:1.45;color:#838987;margin-top:12px;max-width:620px}
+figcaption em{font-style:normal;color:#838987}
+.seg{background:#fff}
+.seg button[aria-pressed="true"]{background:#07130e;color:#fff}
+.st-box,.st-tz{fill:#fff;stroke:rgba(0,0,0,.14)}
+.st-tint{fill:#eeeeee}
+.st-group{fill:rgba(0,0,0,.025);stroke:rgba(0,0,0,.1)}
+.st-glabel,.st-s,.st-note,.st-shape{font-family:var(--mono)!important;letter-spacing:.04em}
+.st-t{font-family:var(--mono)!important;font-size:11px;letter-spacing:.04em}
+.chart{display:flex;flex-direction:column}.chart>*{width:100%}
+.f-s3{fill:#b3bfce} .f-cx{fill:#c9d1dc}
+.legend-sw.sq.k-s3{background:#b3bfce} .legend-sw.sq.k-cx{background:#c9d1dc}
