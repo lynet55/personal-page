@@ -297,7 +297,7 @@ def build_post(post_dir, cfg, out_dir=None, parts=False):
         if (post_dir / html.unescape(name)).is_file():
             media(html.unescape(name))
     body = re.sub(r"<p>QRFIGURE(\d+)X</p>", lambda m: figure_html(figs[int(m.group(1))]), body)
-    body = refs(body)
+    body = sidenotes(refs(body))
 
     # 6. page furniture
     findings = ""
@@ -383,8 +383,36 @@ def tags_html(tags):
     return '<ul class="tags">' + "".join(f"<li>{html.escape(str(t))}</li>" for t in tags) + "</ul>"
 
 
+def sidenotes(body):
+    """Turn Markdown footnotes ([^key] ... [^key]: text) into numbered side notes next to their paragraph."""
+    m = re.search(r'<div class="footnote">.*?<ol>(.*?)</ol>\s*</div>', body, flags=re.S)
+    if not m:
+        return body
+    notes = {}
+    for li in re.finditer(r'<li id="fn:([^"]+)">\s*(.*?)\s*</li>', m.group(1), flags=re.S):
+        txt = re.sub(r'&#160;<a class="footnote-backref"[^>]*>.*?</a>', "", li.group(2), flags=re.S)
+        notes[li.group(1)] = re.sub(r"^<p>|</p>$", "", txt.strip())
+    body = body[:m.start()] + body[m.end():]
+    order = {}
+
+    def ref(r):
+        key = r.group(1)
+        n = order.setdefault(key, len(order) + 1)
+        return f'<a class="sn-ref" href="#sn-{n}" data-sn="{n}"><sup>{n}</sup></a>'
+
+    def block(b):
+        inner = re.sub(r'<sup id="fnref\d*:([^"]+)"><a class="footnote-ref"[^>]*>[^<]*</a></sup>', ref, b.group(0))
+        keys = list(dict.fromkeys(re.findall(r'<sup id="fnref\d*:([^"]+)"', b.group(0))))
+        if not keys:
+            return b.group(0)
+        aside = "".join(f'<p class="sn" id="sn-{order[k]}" data-sn="{order[k]}"><sup>{order[k]}</sup>{notes.get(k, "")}</p>' for k in keys)
+        return f'<div class="sn-row">{inner}<aside class="sn-col">{aside}</aside></div>'
+
+    return re.sub(r"<(p|li)>.*?</\1>", block, body, flags=re.S)
+
+
 def md(text):
-    return markdown.markdown(str(text or ""), extensions=["extra"])
+    return sidenotes(markdown.markdown(str(text or ""), extensions=["extra"]))
 
 
 def content_file(name):

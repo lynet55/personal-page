@@ -58,5 +58,16 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 </script>
+<script>
+/* side notes: hover a number to light up its note (and the other way round); keep notes from overlapping */
+(function(){
+  function all(n){return document.querySelectorAll('[data-sn="'+n+'"]');}
+  document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('[data-sn]');if(!t)return;document.body.classList.add('sn-hover');all(t.dataset.sn).forEach(function(x){x.classList.add('on');});});
+  document.addEventListener('mouseout',function(e){var t=e.target.closest&&e.target.closest('[data-sn]');if(!t)return;document.body.classList.remove('sn-hover');all(t.dataset.sn).forEach(function(x){x.classList.remove('on');});});
+  function lay(){var prev=-1e9;document.querySelectorAll('.sn-col').forEach(function(c){c.style.marginTop='';if(getComputedStyle(c).position!=='absolute')return;var r=c.getBoundingClientRect(),top=r.top+scrollY;if(top<prev+12){c.style.marginTop=(prev+12-top)+'px';}prev=c.getBoundingClientRect().bottom+scrollY;});}
+  addEventListener('load',lay);addEventListener('resize',lay);if(document.fonts)document.fonts.ready.then(lay);
+})();
+</script>
 </body>
+
 </html>

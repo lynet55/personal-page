@@ -16,11 +16,17 @@
   body: |
     Deep reinforcement learning for mapless navigation of an unmanned underwater vehicle. A BlueROV2 learns
     to reach goals through cluttered 3D water with a forward-looking sonar, a depth camera, or both, using a
-    recurrent policy trained in GPU-parallel simulation.
+    recurrent policy[^gru] trained with PPO[^ppo] in GPU-parallel simulation[^marinegym]. Depth images are
+    compressed by a frozen deep collision encoder[^dce].
 
     Fusion and memory help most where the way through is hidden above or below the vehicle: through walls
     with vertically offset windows, fusing depth with sonar reaches 76 % success, against under 2 % for
     sonar alone, and the recurrent actor beats a memoryless baseline by 44.5 percentage points.
+
+    [^gru]: Cho et al. 2014, Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation. EMNLP. [arXiv:1406.1078](https://arxiv.org/abs/1406.1078)
+    [^ppo]: Schulman et al. 2017, Proximal Policy Optimization Algorithms. [arXiv:1707.06347](https://arxiv.org/abs/1707.06347)
+    [^marinegym]: Chu, Huang et al. 2025, MarineGym: A High-Performance Reinforcement Learning Platform for Underwater Robotics. IROS. [arXiv:2503.09203](https://arxiv.org/abs/2503.09203)
+    [^dce]: Kulkarni and Alexis 2023, Task-Driven Compression for Collision Encoding Based on Depth Images. ISVC. [arXiv:2309.05289](https://arxiv.org/abs/2309.05289)
   links:
     - {text: Report (PDF), href: "files/uuv-semester-report.pdf"}
   clips:   # local videos, paths under content/
@@ -34,10 +40,12 @@
   when: 2025–2026
   tags: [Gaussian splatting, segmentation, PyTorch]
   body: |
-    Trained a segmentation head on Meta's HOT3D dataset that labels each Gaussian splat as left hand,
+    Trained a segmentation head on Meta's HOT3D dataset[^hot3d] that labels each Gaussian splat as left hand,
     right hand, the object being interacted with, or background. I also retrained the velocity head of
     Neoverse with a semantically informed loss, to make reconstructed Gaussian splatting scenes more
     physically realistic.
+
+    [^hot3d]: Banerjee et al. 2025, HOT3D: Hand and Object Tracking in 3D from Egocentric Multi-View Videos. CVPR. [arXiv:2411.19167](https://arxiv.org/abs/2411.19167)
   links:
     - {text: Code, href: "https://github.com/lynet55/hands-on-neoverse"}
     - {text: Poster, href: "https://drive.google.com/file/d/1z2gztXBNMtkFYrbP39shiPOY0RqmWC9E/view?usp=sharing"}
@@ -51,7 +59,9 @@
   tags: [safe control, CBF, imitation]
   body: |
     Trained a small MLP following Lars Lindemann's method for learning control barrier functions from
-    expert demonstrations, and extended it to a maze environment with the aim of a minimally intrusive CBF.
+    expert demonstrations[^lcbf], and extended it to a maze environment with the aim of a minimally intrusive CBF.
+
+    [^lcbf]: Robey, Hu, Lindemann et al. 2020, Learning Control Barrier Functions from Expert Demonstrations. IEEE CDC. [arXiv:2004.03315](https://arxiv.org/abs/2004.03315)
   links:
     - {text: Code, href: "https://github.com/lynet55/robotic-mpc?tab=readme-ov-file"}
     - {text: Report, href: "https://drive.google.com/file/d/1-OlDuaI3FwM_WStgmcFHBfGJbF4lwtui/view?usp=sharing"}

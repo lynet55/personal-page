@@ -21,6 +21,18 @@ python build.py --drafts         # preview posts marked draft: true
 | `posts/<name>/post.md` | Blog posts. Front matter: `title`, `date`, `summary`, `tags`, `draft` |
 | `theme/site.css` | Look of the site pages (nav, home, cards); `theme/report.css` is the post theme |
 
+
+### Side notes (citations)
+
+In a project `body` or a blog post, write `[^key]` after a word and define it anywhere below:
+
+    ...trained with PPO[^ppo] in simulation.
+
+    [^ppo]: Schulman et al. 2017, Proximal Policy Optimization Algorithms. [arXiv:1707.06347](https://arxiv.org/abs/1707.06347)
+
+Notes are numbered in order and shown in the right margin next to their paragraph (below it on narrow screens).
+Hovering a number highlights its note.
+
 ## Writing a blog post
 
 1. `python build.py new my-trip-to-milan` creates `posts/my-trip-to-milan/post.md` with `draft: true`.
