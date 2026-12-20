@@ -1,5 +1,0 @@
-Model,Trainable parameters
-Baseline MLP block,71 242
-GE-GLU (before resizing),87 882
-GE-GLU (resized),71 198
-SwiGLU (resized),71 198
