@@ -144,7 +144,7 @@
     const H = m.t + rows.length * pitch + m.b;
     const val = r => rate ? 100 * r[spec.successes] / r[spec.trials] : r[spec.value];
     const unit = rate ? '%' : (spec.unit || '');
-    const xd = (rate || stacked) ? [0, 100] : domain(rows.map(val).concat(spec.max != null ? [spec.max] : []), false, true);
+    const xd = (rate || stacked) ? [0, 100] : domain(rows.map(val).concat(spec.hi ? rows.map(r => r[spec.hi]).filter(v => typeof v === 'number') : []).concat(spec.max != null ? [spec.max] : []), false, true);
     const X = scale(xd, [m.l, W - m.r]);
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' }, host);
     const cut = (t, w) => { t = String(t); const n = Math.floor((labW - 14) / w); return t.length > n ? t.slice(0, Math.max(1, n - 1)) + '…' : t; };
@@ -186,6 +186,12 @@
           const [lo, hi] = wilson(r[spec.successes], r[spec.trials]);
           el('line', { x1: X(lo), x2: X(hi), y1: y + bh / 2, y2: y + bh / 2, stroke: 'var(--ink)', 'stroke-width': 1.5 }, svg);
           tx = X(hi) + 8;
+        } else if (spec.lo && spec.hi && typeof r[spec.lo] === 'number' && typeof r[spec.hi] === 'number') {
+          const cy = y + bh / 2, a = X(r[spec.lo]), b = X(r[spec.hi]);
+          el('line', { x1: a, x2: b, y1: cy, y2: cy, class: 'g-ci' }, svg);
+          el('line', { x1: a, x2: a, y1: cy - 5, y2: cy + 5, class: 'g-ci' }, svg);
+          el('line', { x1: b, x2: b, y1: cy - 5, y2: cy + 5, class: 'g-ci' }, svg);
+          tx = Math.max(X(v), b) + 8;
         }
         const t = el('text', { x: tx, y: y + 17, class: 'g-lab' + (isHl ? ' t-hl' : '') }, svg, fmt(v) + unit);
         if (rate) el('tspan', { dx: 6, class: 'g-sub' }, t, `${r[spec.successes]}/${r[spec.trials]}`);
@@ -690,7 +696,7 @@
       if (fv != null) { const t = document.createElement('p'); t.className = 'panel-title'; t.textContent = fv; cell.appendChild(t); }
       const yl = spec.ylabel_column && sub[0] ? sub[0][spec.ylabel_column] : spec.ylabel;
       const m = { l: 34, r: 4, t: yl ? 26 : 12, b: spec.x ? 26 : 8 }, svg = el('svg', { viewBox: `0 0 ${pw} ${ph}`, role: 'img' }, cell);
-      const hi = r => (r[spec.y] + (spec.err ? (r[spec.err] || 0) : 0)) * 1.08;
+      const hi = r => Math.max(r[spec.y] + (spec.err ? (r[spec.err] || 0) : 0), spec.hi && typeof r[spec.hi] === 'number' ? r[spec.hi] : -Infinity) * 1.08;
       const yd = shared || domain(sub.map(hi).concat([0]), false, true, null, spec.ymax), Y = scale(yd, [ph - m.b, m.t]);
       if (yl) el('text', { x: 0, y: 10, class: 'g-axis' }, svg, yl);
       ticks(yd[0], yd[1], 5).forEach(v => {
@@ -710,6 +716,13 @@
           el('title', {}, rc, `${k ? label(spec.series_label, k) + ': ' : ''}${fmt(v)}${spec.unit || ''}`);
           let top = Y(v);
           if (spec.err && r[spec.err]) { el('line', { x1: x + bw / 2, x2: x + bw / 2, y1: Y(v - r[spec.err]), y2: Y(v + r[spec.err]), stroke: 'var(--ink)', 'stroke-width': 1.5 }, svg); top = Y(v + r[spec.err]); }
+          else if (spec.lo && spec.hi && typeof r[spec.lo] === 'number' && typeof r[spec.hi] === 'number') {
+            const cx2 = x + bw / 2, a = Y(r[spec.lo]), b = Y(r[spec.hi]);
+            el('line', { x1: cx2, x2: cx2, y1: a, y2: b, class: 'g-ci' }, svg);
+            el('line', { x1: cx2 - 4, x2: cx2 + 4, y1: a, y2: a, class: 'g-ci' }, svg);
+            el('line', { x1: cx2 - 4, x2: cx2 + 4, y1: b, y2: b, class: 'g-ci' }, svg);
+            top = Math.min(Y(v), b);
+          }
           if (spec.labels !== false) el('text', { x: x + bw / 2, y: top - 5, 'text-anchor': 'middle', class: 'g-lab' + (cls[k] === 'hl' ? ' t-hl' : '') }, svg, fmt(v) + (spec.unit || ''));
         });
       });

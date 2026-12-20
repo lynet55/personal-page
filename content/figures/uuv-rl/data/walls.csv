@@ -1,15 +1,15 @@
-model,panel,value,ylabel
-"Sonar, GRU, seed 0",Offset windows,0.0,Success (%)
-"Sonar, GRU, seed 1",Offset windows,1.2,Success (%)
-"Camera, GRU, seed 0",Offset windows,40.6,Success (%)
-"Camera, GRU, seed 1",Offset windows,47.3,Success (%)
-"Sonar + camera, GRU, seed 0",Offset windows,76.2,Success (%)
-"Sonar + camera, GRU, seed 1",Offset windows,41.4,Success (%)
-"Sonar + camera, MLP",Offset windows,31.6,Success (%)
-"Sonar, GRU, seed 0",Level windows (Δz = 0),14.8,Success (%)
-"Sonar, GRU, seed 1",Level windows (Δz = 0),18.8,Success (%)
-"Camera, GRU, seed 0",Level windows (Δz = 0),64.5,Success (%)
-"Camera, GRU, seed 1",Level windows (Δz = 0),72.7,Success (%)
-"Sonar + camera, GRU, seed 0",Level windows (Δz = 0),84.4,Success (%)
-"Sonar + camera, GRU, seed 1",Level windows (Δz = 0),69.9,Success (%)
-"Sonar + camera, MLP",Level windows (Δz = 0),65.6,Success (%)
+model,panel,value,lo,hi
+"Sonar, GRU, seed 0",Offset windows,0.0,0,0
+"Sonar, GRU, seed 1",Offset windows,1.2,0,3
+"Camera, GRU, seed 0",Offset windows,40.6,34,46
+"Camera, GRU, seed 1",Offset windows,47.3,41,54
+"Sonar + camera, GRU, seed 0",Offset windows,76.2,71,81
+"Sonar + camera, GRU, seed 1",Offset windows,41.4,36,48
+"Sonar + camera, MLP",Offset windows,31.6,26,38
+"Sonar, GRU, seed 0",Level windows (Δz = 0),14.8,,
+"Sonar, GRU, seed 1",Level windows (Δz = 0),18.8,,
+"Camera, GRU, seed 0",Level windows (Δz = 0),64.5,,
+"Camera, GRU, seed 1",Level windows (Δz = 0),72.7,,
+"Sonar + camera, GRU, seed 0",Level windows (Δz = 0),84.4,,
+"Sonar + camera, GRU, seed 1",Level windows (Δz = 0),69.9,,
+"Sonar + camera, MLP",Level windows (Δz = 0),65.6,,

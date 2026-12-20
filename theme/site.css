@@ -187,3 +187,7 @@ body.sn-hover p.sn{opacity:.4} body.sn-hover p.sn.on{opacity:1;color:#3a403e}
 @media (min-width:1340px){
   .sn-col{position:absolute;left:calc(100% + 32px);top:4px;width:190px;margin:0;padding:0;border:0}
 }
+.g-ci{stroke:#07130e;stroke-width:1.25;stroke-linecap:round}
+/* larger autoplaying clips: wider than the text column on big screens, stacked on small ones */
+.pclips{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+@media (min-width:1000px){.pclips{margin-left:-80px;margin-right:-80px}}

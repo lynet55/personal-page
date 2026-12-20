@@ -1,8 +1,8 @@
-policy,value
-"Privileged, GRU (upper bound)",90.6
-"Sonar, GRU, seed 0",67.2
-"Sonar, GRU, seed 1",65.2
-"Sonar, MLP",62.5
-"Sonar + camera, GRU, seed 0",61.3
-"Sonar + camera, GRU, seed 1",59.8
-"Camera, GRU",35.9
+policy,value,lo,hi
+"Privileged, GRU (upper bound)",90.6,87,94
+"Sonar, GRU, seed 0",67.2,61,73
+"Sonar, GRU, seed 1",65.2,59,71
+"Sonar, MLP",62.5,56,68
+"Sonar + camera, GRU, seed 0",61.3,55,67
+"Sonar + camera, GRU, seed 1",59.8,54,66
+"Camera, GRU",35.9,30,42

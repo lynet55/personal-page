@@ -1,5 +1,5 @@
-model,panel,value,ylabel
-GRU (recurrent),"Walls, sonar + camera",76.2,Success (%)
-MLP (memoryless),"Walls, sonar + camera",31.6,Success (%)
-GRU (recurrent),"3D clutter, sonar",67.2,Success (%)
-MLP (memoryless),"3D clutter, sonar",62.5,Success (%)
+model,panel,value,lo,hi,ylabel
+GRU (recurrent),"Walls, sonar + camera",76.2,71,81,Success (%)
+MLP (memoryless),"Walls, sonar + camera",31.6,26,38,Success (%)
+GRU (recurrent),"3D clutter, sonar",67.2,61,73,Success (%)
+MLP (memoryless),"3D clutter, sonar",62.5,56,68,Success (%)
