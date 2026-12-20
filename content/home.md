@@ -1,6 +1,5 @@
 ---
 name: Balin Balinov
-tagline: Reinforcement learning and control for underwater robots
 portrait: img/portrait.jpg   # photo next to the intro (from content/img)
 ---
 
