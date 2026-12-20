@@ -40,5 +40,21 @@
 <script>
 (function(){var f=function(){document.body.classList.toggle('scrolled',window.scrollY>200);};window.addEventListener('scroll',f,{passive:true});f();})();
 </script>
+<script>
+/* image pop-out: click a picture to enlarge it, click anywhere (or press Esc) to close */
+(function(){
+  var box=document.createElement('div');box.className='lightbox';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
+  var img=document.createElement('img');box.appendChild(img);document.body.appendChild(box);
+  function close(){box.classList.remove('on');document.body.classList.remove('lb-open');}
+  document.addEventListener('click',function(e){
+    if(box.classList.contains('on')){close();e.preventDefault();return;}
+    var a=e.target.closest('.phero a, .phero, .phero-row a, .pimgs a');
+    if(!a||!a.querySelector('img'))return;
+    e.preventDefault();img.src=a.getAttribute('href')||a.querySelector('img').src;img.alt=a.querySelector('img').alt||'';
+    box.classList.add('on');document.body.classList.add('lb-open');
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
 </body>
 </html>

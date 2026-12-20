@@ -99,3 +99,9 @@ a.card:hover{border-color:var(--signal);transform:translateY(-1px)}
 .phero-row img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
 @media (min-width:1000px){.phero-row{margin-left:-80px;margin-right:-80px}}
 @media (max-width:600px){.phero-row{grid-template-columns:minmax(0,1fr)}.phero-row img{aspect-ratio:16/10}}
+/* image pop-out */
+.phero-row a,.phero,.pimgs a{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(15,27,45,.82);cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+body.lb-open{overflow:hidden}
