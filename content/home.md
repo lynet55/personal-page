@@ -3,7 +3,9 @@ name: Balin Balinov
 portrait: img/portrait.jpg   # photo next to the intro (from content/img)
 ---
 
-I'm a fifth-year MSc student in Engineering and ICT at **NTNU** in Trondheim. My semester project is on
+I'm a fifth-year MSc student in Engineering and ICT at **NTNU** in Trondheim, and part of the
+[Jane Street Physical AI lab at ReLU NTNU](https://github.com/ReLU-NTNU), where I apply AI to industry projects.
+My semester project is on
 reinforcement learning for controlling an unmanned underwater vehicle (UUV): a BlueROV2 that learns to
 navigate around obstacles with a forward-looking sonar and a depth camera.
 
