@@ -93,3 +93,4 @@ a.card:hover{border-color:var(--signal);transform:translateY(-1px)}
 .pfigs{margin-top:40px}
 .pfigs h2{margin-top:32px}
 .pfigs .stats{margin-top:16px}
+.pimgs.one img{max-height:none}

@@ -489,11 +489,20 @@ def build_pages(posts, cfg):
             for c in p.get("clips") or [])
         clips = f'<div class="pclips">{clips}</div>' if clips else ""
         ims = p.get("images") or []
-        hero = f'<a class="phero" href="{root}{html.escape(ims[0])}"><img src="{root}{html.escape(ims[0])}" alt="{html.escape(p["title"])}"></a>' if ims else ""
-        rest = ims[1:]
-        gallery = (f'<div class="pimgs{" one" if len(rest) == 1 else ""}">'
-                   + "".join(f'<a href="{root}{html.escape(x)}"><img src="{root}{html.escape(x)}" alt="{html.escape(p["title"])}" loading="lazy"></a>' for x in rest)
-                   + "</div>") if rest else ""
+        show_hero = ims and p.get("hero", True)
+        hero = f'<a class="phero" href="{root}{html.escape(ims[0])}"><img src="{root}{html.escape(ims[0])}" alt="{html.escape(p["title"])}"></a>' if show_hero else ""
+
+        def img_row(row):
+            return (f'<div class="pimgs{" one" if len(row) == 1 else ""}" style="grid-template-columns:repeat({len(row)},minmax(0,1fr))">'
+                    + "".join(f'<a href="{root}{html.escape(x)}"><img src="{root}{html.escape(x)}" alt="{html.escape(p["title"])}" loading="lazy"></a>' for x in row)
+                    + "</div>")
+        if p.get("gallery"):   # explicit rows: [[a, b, c], [d], [e]]
+            gallery = "".join(img_row(r if isinstance(r, list) else [r]) for r in p["gallery"])
+        else:
+            rest = ims[1:] if show_hero else ims
+            gallery = (f'<div class="pimgs{" one" if len(rest) == 1 else ""}">'
+                       + "".join(f'<a href="{root}{html.escape(x)}"><img src="{root}{html.escape(x)}" alt="{html.escape(p["title"])}" loading="lazy"></a>' for x in rest)
+                       + "</div>") if rest else ""
         prev_p, next_p = shown[i - 1] if i else None, shown[i + 1] if i + 1 < len(shown) else None
         pager = '<nav class="pager">' + (
             f'<a href="../{html.escape(prev_p["id"])}/index.html">&larr; {html.escape(prev_p["title"])}</a>' if prev_p else "<span></span>") + (

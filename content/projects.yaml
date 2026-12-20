@@ -2,6 +2,12 @@
 # Each project is a card on the home page and opens its own page. `hidden: true` leaves one out.
 # `images` are paths under content/; the first is the card picture and the big picture on its page.
 - id: uuv-rl
+  hero: false   # no big picture at the top; the renders sit in a row below
+  gallery:      # rows of pictures at the bottom of the page
+    - [img/uuv-scene-walls.jpg, img/uuv-scene-clutter.jpg, img/uuv-scene-pillars.jpg]
+    - [img/uuv-dce-stages.png]
+    - [img/uuv-rollout-walls.png]
+    - [img/uuv-rollout-clutter.png]
   figures: figures/uuv-rl   # interactive key figures (post.md + data/)
   images: [img/uuv-scene-walls.jpg, img/uuv-scene-clutter.jpg, img/uuv-scene-pillars.jpg, img/uuv-dce-stages.png, img/uuv-rollout-walls.png, img/uuv-rollout-clutter.png]   # first one is the card picture
   title: Mapless UUV navigation with sonar and depth images
