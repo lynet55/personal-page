@@ -105,3 +105,45 @@ a.card:hover{border-color:var(--signal);transform:translateY(-1px)}
 .lightbox.on{display:flex}
 .lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 body.lb-open{overflow:hidden}
+
+/* clean, minimal charts: flat fills, no textures, light grid */
+.plate{background:none!important;padding:0;border-radius:0}
+.fig{border-top:1px solid var(--rule);padding-top:24px}
+.fmeta{display:none}
+.ftitle{font-size:22px;line-height:28px}
+.controls{background:none!important;border:0;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.fsrc{font-family:var(--sans);font-size:12px;margin-top:14px}
+.fsrc span+span{display:none}
+.chart rect,.chart path,.chart circle,.chart ellipse{filter:none!important}
+.f-hl{fill:var(--signal)}
+.f-s2{fill:#9fb1c9;stroke:none}
+.f-s3{fill:#c6d1df;stroke:none}
+.f-cx{fill:#dfe5ed;stroke:none}
+.legend-sw.sq.k-s2{background:#9fb1c9;outline:0}
+.legend-sw.sq.k-s3{background:#c6d1df;outline:0}
+.legend-sw.sq.k-cx{background:#dfe5ed;outline:0}
+.legend-sw{border-radius:50%}
+.legend{font-size:12.5px;color:var(--ink-2)}
+.g-grid{stroke:#eef1f5;stroke-width:1;stroke-dasharray:none}
+.g-tk,.g-spine{stroke:none}
+.g-base{stroke:#c7d0db;stroke-width:1}
+.g-tick{font-family:var(--sans)!important;font-size:11px;fill:#8a97a8}
+.g-axis{font-family:var(--sans)!important;font-style:normal;font-size:11.5px;fill:#8a97a8}
+.g-lab{font-weight:400;fill:var(--ink-2)}
+.t-s2,.t-s3,.t-cx{fill:var(--ink-2)}
+.panel-title{font-weight:500;color:var(--ink-2)}
+.seg{border-color:var(--rule);border-radius:999px}
+.seg button{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:12.5px;padding:5px 14px}
+.seg button+button{border-left-color:var(--rule)}
+.b-box{fill:#fff;stroke:#c7d0db}
+.stat{background:none}
+.st-box,.st-tz{fill:#fff;stroke:#b9c4d2;stroke-width:1}
+.st-tint{fill:#f3f6fa}
+.st-bar{fill:#dfe5ed;stroke:#b9c4d2}
+.st-t{font-weight:500}
+.st-w,.w{stroke:#6b7a8f;stroke-width:1}
+.ah{fill:#6b7a8f}
+.st-dot{fill:#6b7a8f}
+.st-group{fill:none;stroke:#dbe3ec;stroke-width:1;stroke-dasharray:none}
+.st-glabel,.st-s,.st-note,.st-shape{font-family:var(--sans)!important;letter-spacing:0;fill:#8a97a8}
+.stat-s{font-family:var(--sans)!important;font-size:12px;letter-spacing:0}

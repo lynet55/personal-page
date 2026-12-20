@@ -56,19 +56,22 @@ caption: "The frozen encoder compresses each depth image, the sonar ranges becom
 
 ```figure
 id: walls
-type: vbar
+type: bar
 tag: walls
 title: Through offset windows, sonar alone almost never succeeds and fusion does best on one seed
-data: walls.csv
-series: model
-facet: panel
-y: value
-ylabel_column: ylabel
+label: model
+value: value
+unit: "%"
 highlight: "Sonar + camera, GRU, seed 0"
-columns: 2
-height: 230
 source: "Locked walls test sets, 256 layouts each; report Table 10"
-caption: "Left: windows offset in depth. Right: the control set with every window at the start depth, which both sensors can see. Sonar-only policies mostly stall in front of the first wall (86–90 % of episodes end at the time limit)."
+caption: "Offset: windows offset in depth. Level: the control set with every window at the start depth, which both sensors can see. Sonar-only policies mostly stall in front of the first wall (86–90 % of episodes end at the time limit)."
+views:
+  - view: Offset windows
+    data: walls.csv
+    where: {panel: Offset windows}
+  - view: Level windows
+    data: walls.csv
+    where: {panel: "Level windows (Δz = 0)"}
 ```
 
 ```figure
