@@ -71,15 +71,13 @@
   when: 2025–2026
   tags: [MPC, Acados, Pinocchio]
   body: |
-    For Lorenzo Fagiano's *Numerical Optimization for Control* course I helped build a Python framework
-    for batch simulations of a 6-DOF industrial robot, based on
-    [Johan Ubbink's paper](https://www.paperhost.org/proceedings/controls/ECC24/files/0624.pdf) on
-    contactless surface following with acceleration limits using MPC. It uses our own kinematic model and
-    MPC formulation, [Acados](https://github.com/acados/acados) for the controller and
+    For Lorenzo Fagiano's *Numerical Optimization for Control* course we built a Python framework for
+    batch simulations of a 6-DOF industrial robot doing contactless surface following with acceleration
+    limits using MPC. It uses our own kinematic model and MPC formulation,
+    [Acados](https://github.com/acados/acados) for the controller and
     [Pinocchio](https://github.com/stack-of-tasks/pinocchio) for differential and inverse kinematics.
   links:
     - {text: Code, href: "https://github.com/lynet55/robotic-mpc?tab=readme-ov-file"}
-    - {text: Project site, href: "https://sites.google.com/view/robotic-mpc/start"}
 
 - id: revolve
   images: [img/revolve-car.jpg, img/revolve-team.jpg, img/revolve-team-pit.jpg, img/revolve-data-platform.jpg, img/revolve-data-platform-2.jpg]   # first one is the card picture
