@@ -11,6 +11,20 @@
 {{CSS}}</style>
 </head>
 <body class="page {{PAGECLASS}}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <pattern id="h-s2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" class="hb-s2"/><line x1="0" y1="0" x2="0" y2="5" class="hp hp-s2"/></pattern>
+  <pattern id="h-s3" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" class="hb-s3"/><circle cx="3" cy="3" r="1.7" class="hp-ring"/></pattern>
+  <pattern id="h-cx" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" class="hb-cx"/><circle cx="2" cy="2" r=".65" class="hp-dot"/></pattern>
+  <pattern id="h-band" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" class="hb-band"/><circle cx="2.5" cy="2.5" r=".6" class="hp-bdot"/></pattern>
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="1" seed="4" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="9" result="n"/>
+    <feColorMatrix in="n" values="0 0 0 0 .25  0 0 0 0 .22  0 0 0 0 .4  0 0 0 .18 -.02" result="g"/>
+    <feComposite in="g" in2="d" operator="in" result="gi"/>
+    <feMerge><feMergeNode in="d"/><feMergeNode in="gi"/></feMerge>
+  </filter>
+</defs></svg>
 <header class="top"><div class="top-in"><a class="brand" href="{{HOME}}">{{LOGO}}{{SITE}}</a>{{NAV}}</div></header>
 <div class="shell solo">
   <main>
@@ -18,6 +32,11 @@
   </main>
 </div>
 <footer class="bottom">{{FOOTER}}</footer>
+<script type="application/json" id="qr-specs">{{SPECS}}</script>
+<script>
+{{JS}}
+</script>
+<script src="{{MATHJAX}}" async></script>
 <script>
 (function(){var f=function(){document.body.classList.toggle('scrolled',window.scrollY>200);};window.addEventListener('scroll',f,{passive:true});f();})();
 </script>

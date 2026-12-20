@@ -2,6 +2,7 @@
 # Each project is a card on the home page and opens its own page. `hidden: true` leaves one out.
 # `images` are paths under content/; the first is the card picture and the big picture on its page.
 - id: uuv-rl
+  figures: figures/uuv-rl   # interactive key figures (post.md + data/)
   images: [img/uuv-scene-walls.jpg, img/uuv-scene-clutter.jpg, img/uuv-scene-pillars.jpg, img/uuv-dce-stages.png, img/uuv-rollout-walls.png, img/uuv-rollout-clutter.png]   # first one is the card picture
   title: Mapless UUV navigation with sonar and depth images
   where: Semester project, NTNU Trondheim
@@ -37,6 +38,7 @@
     - {text: Poster, href: "https://drive.google.com/file/d/1z2gztXBNMtkFYrbP39shiPOY0RqmWC9E/view?usp=sharing"}
 
 - id: learning-cbfs
+  figures: figures/learning-cbfs   # interactive key figures (post.md + data/)
   images: [img/cbf-maze.jpg]   # first one is the card picture
   title: Learning control barrier functions
   where: ETH Zürich
@@ -50,6 +52,7 @@
     - {text: Report, href: "https://drive.google.com/file/d/1-OlDuaI3FwM_WStgmcFHBfGJbF4lwtui/view?usp=sharing"}
 
 - id: robot-learning
+  figures: figures/robot-learning   # interactive key figures (post.md + data/)
   title: Robot Learning
   where: ETH Zürich
   when: 2025–2026

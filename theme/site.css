@@ -89,3 +89,7 @@ a.card:hover{border-color:var(--signal);transform:translateY(-1px)}
 .pclip{margin:0}
 .pclip video{display:block;width:100%;border-radius:8px;border:1px solid var(--rule);background:#000}
 .pclip figcaption{font-size:14px;color:var(--ink-2);margin-top:6px}
+/* key figures on project pages */
+.pfigs{margin-top:40px}
+.pfigs h2{margin-top:32px}
+.pfigs .stats{margin-top:16px}

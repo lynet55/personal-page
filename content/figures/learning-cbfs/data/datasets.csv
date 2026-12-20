@@ -1,0 +1,9 @@
+env,set,value
+Maze,Expert safe (X_safe),386.6
+Maze,Deep safe (X_deep),10.0
+Maze,Deep unsafe (X_deep-unsafe),50.0
+Maze,Expert unsafe from NUTS (X_N),1.9
+Single obstacle,Expert safe (X_safe),242.6
+Single obstacle,Deep safe (X_deep),10.0
+Single obstacle,Deep unsafe (X_deep-unsafe),50.0
+Single obstacle,Expert unsafe from NUTS (X_N),1.2

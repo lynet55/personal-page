@@ -113,7 +113,8 @@ def md_inline(text, store):
     return re.sub(r"^<p>|</p>$", "", out.strip())
 
 
-def build_post(post_dir, cfg):
+def build_post(post_dir, cfg, out_dir=None, parts=False):
+    """parts=True returns the rendered body and figure specs instead of writing a page (used by project pages)."""
     post_dir = Path(post_dir).resolve()
     src = (post_dir / "post.md").read_text(encoding="utf-8")
     meta = {}
@@ -121,7 +122,7 @@ def build_post(post_dir, cfg):
         _, fm, src = src.split("---", 2)
         meta = yaml.safe_load(fm) or {}
     slug = post_dir.name
-    out_dir = DIST / "blog" / slug
+    out_dir = Path(out_dir) if out_dir else DIST / "blog" / slug
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. pull out the figure blocks
@@ -311,6 +312,8 @@ def build_post(post_dir, cfg):
     intro = f'<p class="lede">{refs(md_inline(meta["summary"], math))}</p>' if meta.get("summary") else ""
     byline = " &middot; ".join(html.escape(str(x)) for x in (meta.get("date"), meta.get("author") or cfg.get("author")) if x)
 
+    if parts:
+        return {"body": restore_math(body, math), "specs": specs}
     page = (THEME / "template.html").read_text(encoding="utf-8")
     fill = {
         "TITLE": html.escape(str(meta.get("title", slug))), "SITE": html.escape(cfg["name"]),
@@ -396,14 +399,19 @@ def load_yaml(name, default):
     return (yaml.safe_load(f.read_text(encoding="utf-8")) or default) if f else default
 
 
-def write_page(rel, title, body, cfg, active, description=""):
+def write_page(rel, title, body, cfg, active, description="", specs=None):
     """rel is the output path inside dist/, e.g. 'projects/index.html'."""
     root = "../" * rel.count("/")
     page = (THEME / "page.html").read_text(encoding="utf-8")
     fill = {"TITLE": html.escape(title), "SITE": html.escape(cfg["name"]), "HOME": root + "index.html",
             "NAV": nav_html(cfg, root, active), "LOGO": logo_html(cfg, root), "BODY": body.replace("{{ROOT}}", root), "FOOTER": footer_html(cfg),
             "CSS": site_css(), "DESCRIPTION": html.escape(description or cfg["name"]), "PAGECLASS": "pg-" + active}
+    if specs:   # interactive figures: same runtime as the posts
+        fill.update({"SPECS": json.dumps(specs, separators=(",", ":")).replace("</", "<\\/"),
+                     "JS": (THEME / "charts.js").read_text(encoding="utf-8"), "MATHJAX": html.escape(cfg["mathjax"])})
     page = re.sub(r"\{\{(\w+)\}\}", lambda m: fill.get(m.group(1), ""), page)
+    if not specs:   # drop the figure runtime blocks on plain pages
+        page = re.sub(r'<script type="application/json" id="qr-specs"></script>\s*<script>\s*</script>\s*<script src="" async></script>\s*', "", page)
     out = DIST / rel
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
@@ -490,12 +498,19 @@ def build_pages(posts, cfg):
         pager = '<nav class="pager">' + (
             f'<a href="../{html.escape(prev_p["id"])}/index.html">&larr; {html.escape(prev_p["title"])}</a>' if prev_p else "<span></span>") + (
             f'<a class="next" href="../{html.escape(next_p["id"])}/index.html">{html.escape(next_p["title"])} &rarr;</a>' if next_p else "") + "</nav>"
+        figs, specs = "", None
+        if p.get("figures"):
+            fdir = content_file(p["figures"])
+            if fdir and (fdir / "post.md").exists():
+                got = build_post(fdir, cfg, out_dir=DIST / "projects" / p["id"], parts=True)
+                specs = got["specs"]
+                figs = f'<section class="pfigs"><h2>Key figures</h2>{got["body"]}</section>'
         body = (f'<p class="back"><a href="{root}index.html#projects">&larr; All projects</a></p>'
                 f'<article class="project-page"><p class="fmeta">{meta_line}</p><h1>{html.escape(p["title"])}</h1>{tags_html(p.get("tags"))}'
                 f'{hero}<div class="body">{md(p.get("body"))}</div>'
-                + (f'<ul class="plinks">{plinks}</ul>' if plinks else "") + f"{clips}{gallery}{vid}</article>{pager}")
+                + (f'<ul class="plinks">{plinks}</ul>' if plinks else "") + f"{clips}{figs}{gallery}{vid}</article>{pager}")
         summary = re.sub(r"[*_`]|\[|\]\([^)]*\)", "", p.get("body", "")).split(". ")[0].strip()
-        write_page(f'projects/{p["id"]}/index.html', p["title"], body, cfg, "home", summary)
+        write_page(f'projects/{p["id"]}/index.html', p["title"], body, cfg, "home", summary, specs)
 
     # blog index
     write_page("blog/index.html", blog, f'<div class="page-head"><h1>{html.escape(blog)}</h1>'
