@@ -491,6 +491,10 @@ def build_pages(posts, cfg):
         ims = p.get("images") or []
         show_hero = ims and p.get("hero", True)
         hero = f'<a class="phero" href="{root}{html.escape(ims[0])}"><img src="{root}{html.escape(ims[0])}" alt="{html.escape(p["title"])}"></a>' if show_hero else ""
+        if p.get("hero_row"):   # several hero pictures side by side at the top
+            hero = ('<div class="phero-row">' + "".join(
+                f'<a href="{root}{html.escape(x)}"><img src="{root}{html.escape(x)}" alt="{html.escape(p["title"])}"></a>'
+                for x in p["hero_row"]) + "</div>")
 
         def img_row(row):
             return (f'<div class="pimgs{" one" if len(row) == 1 else ""}" style="grid-template-columns:repeat({len(row)},minmax(0,1fr))">'

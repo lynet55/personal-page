@@ -2,9 +2,8 @@
 # Each project is a card on the home page and opens its own page. `hidden: true` leaves one out.
 # `images` are paths under content/; the first is the card picture and the big picture on its page.
 - id: uuv-rl
-  hero: false   # no big picture at the top; the renders sit in a row below
+  hero_row: [img/uuv-scene-walls.jpg, img/uuv-scene-clutter.jpg, img/uuv-scene-pillars.jpg]   # hero pictures side by side
   gallery:      # rows of pictures at the bottom of the page
-    - [img/uuv-scene-walls.jpg, img/uuv-scene-clutter.jpg, img/uuv-scene-pillars.jpg]
     - [img/uuv-dce-stages.png]
     - [img/uuv-rollout-walls.png]
     - [img/uuv-rollout-clutter.png]

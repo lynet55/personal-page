@@ -94,3 +94,8 @@ a.card:hover{border-color:var(--signal);transform:translateY(-1px)}
 .pfigs h2{margin-top:32px}
 .pfigs .stats{margin-top:16px}
 .pimgs.one img{max-height:none}
+.phero-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 28px}
+.phero-row a{display:block;min-width:0}
+.phero-row img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+@media (min-width:1000px){.phero-row{margin-left:-80px;margin-right:-80px}}
+@media (max-width:600px){.phero-row{grid-template-columns:minmax(0,1fr)}.phero-row img{aspect-ratio:16/10}}
