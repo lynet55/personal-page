@@ -57,6 +57,19 @@
   addEventListener('load',lay);addEventListener('resize',lay);if(document.fonts)document.fonts.ready.then(lay);
 })();
 </script>
+<script>
+/* project clips autoplay muted; the time controls appear only on hover, focus or tap */
+(function(){
+  document.querySelectorAll('.pclip video').forEach(function(v){
+    var on=function(){v.controls=true;},off=function(){if(document.activeElement!==v)v.controls=false;};
+    v.addEventListener('mouseenter',on);v.addEventListener('mouseleave',off);
+    v.addEventListener('focus',on);v.addEventListener('blur',function(){v.controls=false;});
+    v.addEventListener('touchstart',on,{passive:true});
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();v.controls=true;}
+    else{var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}
+  });
+})();
+</script>
 </body>
 
 </html>

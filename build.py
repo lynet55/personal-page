@@ -512,7 +512,7 @@ def build_pages(posts, cfg):
         clips = "".join(
             f'<figure class="pclip"><video src="{root}{html.escape(c["src"])}"'
             + (f' poster="{root}{html.escape(c["poster"])}"' if c.get("poster") else "")
-            + ' controls muted loop playsinline preload="metadata"></video>'
+            + ' autoplay muted loop playsinline preload="auto"></video>'
             + (f'<figcaption>{html.escape(c["label"])}</figcaption>' if c.get("label") else "") + "</figure>"
             for c in p.get("clips") or [])
         clips = f'<div class="pclips">{clips}</div>' if clips else ""
