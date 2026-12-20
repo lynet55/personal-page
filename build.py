@@ -490,22 +490,22 @@ def build_pages(posts, cfg):
         clips = f'<div class="pclips">{clips}</div>' if clips else ""
         ims = p.get("images") or []
         show_hero = ims and p.get("hero", True)
-        hero = f'<a class="phero" href="{root}{html.escape(ims[0])}"><img src="{root}{html.escape(ims[0])}" alt="{html.escape(p["title"])}"></a>' if show_hero else ""
+        hero = f'<span class="phero zoom"><img src="{root}{html.escape(ims[0])}" alt="{html.escape(p["title"])}"></span>' if show_hero else ""
         if p.get("hero_row"):   # several hero pictures side by side at the top
             hero = ('<div class="phero-row">' + "".join(
-                f'<a href="{root}{html.escape(x)}"><img src="{root}{html.escape(x)}" alt="{html.escape(p["title"])}"></a>'
+                f'<span class="zoom"><img src="{root}{html.escape(x)}" alt="{html.escape(p["title"])}"></span>'
                 for x in p["hero_row"]) + "</div>")
 
         def img_row(row):
             return (f'<div class="pimgs{" one" if len(row) == 1 else ""}" style="grid-template-columns:repeat({len(row)},minmax(0,1fr))">'
-                    + "".join(f'<a href="{root}{html.escape(x)}"><img src="{root}{html.escape(x)}" alt="{html.escape(p["title"])}" loading="lazy"></a>' for x in row)
+                    + "".join(f'<span class="zoom"><img src="{root}{html.escape(x)}" alt="{html.escape(p["title"])}" loading="lazy"></span>' for x in row)
                     + "</div>")
         if p.get("gallery"):   # explicit rows: [[a, b, c], [d], [e]]
             gallery = "".join(img_row(r if isinstance(r, list) else [r]) for r in p["gallery"])
         else:
             rest = ims[1:] if show_hero else ims
             gallery = (f'<div class="pimgs{" one" if len(rest) == 1 else ""}">'
-                       + "".join(f'<a href="{root}{html.escape(x)}"><img src="{root}{html.escape(x)}" alt="{html.escape(p["title"])}" loading="lazy"></a>' for x in rest)
+                       + "".join(f'<span class="zoom"><img src="{root}{html.escape(x)}" alt="{html.escape(p["title"])}" loading="lazy"></span>' for x in rest)
                        + "</div>") if rest else ""
         prev_p, next_p = shown[i - 1] if i else None, shown[i + 1] if i + 1 < len(shown) else None
         pager = '<nav class="pager">' + (

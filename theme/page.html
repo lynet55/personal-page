@@ -47,12 +47,14 @@
   var img=document.createElement('img');box.appendChild(img);document.body.appendChild(box);
   function close(){box.classList.remove('on');document.body.classList.remove('lb-open');}
   document.addEventListener('click',function(e){
-    if(box.classList.contains('on')){close();e.preventDefault();return;}
-    var a=e.target.closest('.phero a, .phero, .phero-row a, .pimgs a');
-    if(!a||!a.querySelector('img'))return;
-    e.preventDefault();img.src=a.getAttribute('href')||a.querySelector('img').src;img.alt=a.querySelector('img').alt||'';
+    if(box.classList.contains('on')){e.preventDefault();e.stopPropagation();close();return;}
+    var z=e.target.closest&&e.target.closest('.zoom');
+    var src=z&&z.querySelector('img');
+    if(!src)return;
+    e.preventDefault();e.stopPropagation();
+    img.src=src.currentSrc||src.src;img.alt=src.alt||'';
     box.classList.add('on');document.body.classList.add('lb-open');
-  });
+  },true);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 </script>
