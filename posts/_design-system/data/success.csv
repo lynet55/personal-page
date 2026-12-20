@@ -1,0 +1,5 @@
+method,value
+Depth foundation model,84.3
+VAE,83.0
+DINOv3,74.7
+ImageNet,38.3

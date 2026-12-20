@@ -1,0 +1,24 @@
+<!-- @dsCard group="Page" height=760 subtitle="Header, hero band, title, lede, key findings, a section" -->
+<link href="{{FONTS}}" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/report.css">
+<style>html{background:var(--page)} body{min-height:740px} .shell{grid-template-columns:minmax(0,var(--col))!important;justify-content:center!important} .side{display:none}</style>
+<header class="top"><div class="top-in"><a href="#">Physical Intuitions</a></div></header>
+<div class="shell">
+  <main>
+    <h1>Visual SLAM: the geometry, and the tricks that make it work</h1>
+    <p class="byline">November 2026 &middot; Author name</p>
+    <p class="lede">A camera moving through an unknown place has to work out where it is and what the place looks like at the same time. This page builds the pieces up one at a time.</p>
+    <section class="findings"><p class="fmeta">KEY FINDINGS</p><ul>
+      <li>A pixel fixes a direction, not a distance; depth error grows with the square of the distance (<a class="ref" href="#">Fig.&nbsp;4</a>).</li>
+      <li>Drift is unavoidable without loop closure (<a class="ref" href="#">Fig.&nbsp;1</a>).</li>
+    </ul></section>
+    <article>
+      <h2 id="s1"><span class="hnum">1</span> What SLAM solves</h2>
+      <p>Collect every unknown in \(\mathcal{X}\) and every measurement in \(\mathcal{Z}\). The best estimate makes the measurements most probable:</p>
+      <p>\[\mathcal{X}^{\star} = \arg\max_{\mathcal{X}}\; p(\mathcal{Z}\mid\mathcal{X})\,p(\mathcal{X}).\]</p>
+    </article>
+  </main>
+</div>
+<script type="application/json" id="qr-specs">{}</script>
+<script src="../../kit/charts.js"></script>
+<script src="{{MATHJAX}}" async></script>

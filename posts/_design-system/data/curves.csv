@@ -1,0 +1,79 @@
+step,method,value
+0,Pretrained encoder,0.001
+4,Pretrained encoder,0.463
+8,Pretrained encoder,0.666
+12,Pretrained encoder,0.807
+16,Pretrained encoder,0.853
+20,Pretrained encoder,0.884
+24,Pretrained encoder,0.926
+28,Pretrained encoder,0.913
+32,Pretrained encoder,0.915
+36,Pretrained encoder,0.926
+40,Pretrained encoder,0.932
+44,Pretrained encoder,0.919
+48,Pretrained encoder,0.927
+52,Pretrained encoder,0.908
+56,Pretrained encoder,0.916
+60,Pretrained encoder,0.915
+64,Pretrained encoder,0.904
+68,Pretrained encoder,0.902
+72,Pretrained encoder,0.9
+76,Pretrained encoder,0.917
+80,Pretrained encoder,0.918
+84,Pretrained encoder,0.916
+88,Pretrained encoder,0.921
+92,Pretrained encoder,0.904
+96,Pretrained encoder,0.919
+100,Pretrained encoder,0.923
+0,Trained from scratch,0.009
+4,Trained from scratch,0.167
+8,Trained from scratch,0.31
+12,Trained from scratch,0.398
+16,Trained from scratch,0.5
+20,Trained from scratch,0.544
+24,Trained from scratch,0.604
+28,Trained from scratch,0.674
+32,Trained from scratch,0.665
+36,Trained from scratch,0.725
+40,Trained from scratch,0.738
+44,Trained from scratch,0.745
+48,Trained from scratch,0.766
+52,Trained from scratch,0.775
+56,Trained from scratch,0.788
+60,Trained from scratch,0.778
+64,Trained from scratch,0.778
+68,Trained from scratch,0.781
+72,Trained from scratch,0.779
+76,Trained from scratch,0.793
+80,Trained from scratch,0.785
+84,Trained from scratch,0.809
+88,Trained from scratch,0.774
+92,Trained from scratch,0.784
+96,Trained from scratch,0.787
+100,Trained from scratch,0.773
+0,Frozen random,0.023
+4,Frozen random,0.04
+8,Frozen random,0.125
+12,Frozen random,0.175
+16,Frozen random,0.247
+20,Frozen random,0.244
+24,Frozen random,0.316
+28,Frozen random,0.325
+32,Frozen random,0.359
+36,Frozen random,0.376
+40,Frozen random,0.413
+44,Frozen random,0.409
+48,Frozen random,0.438
+52,Frozen random,0.457
+56,Frozen random,0.487
+60,Frozen random,0.447
+64,Frozen random,0.503
+68,Frozen random,0.504
+72,Frozen random,0.494
+76,Frozen random,0.51
+80,Frozen random,0.506
+84,Frozen random,0.536
+88,Frozen random,0.523
+92,Frozen random,0.522
+96,Frozen random,0.525
+100,Frozen random,0.528

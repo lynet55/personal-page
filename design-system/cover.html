@@ -1,0 +1,34 @@
+<!-- @dsCard height=320 -->
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Source+Sans+3:wght@400&display=swap" rel="stylesheet">
+<style>
+  body{margin:0}
+  .cover{position:relative;width:960px;height:320px;background:var(--page);overflow:hidden;font-family:var(--font-sans)}
+  .art{position:absolute;left:480px;top:0}
+  .navy{fill:var(--data-2)} .sig{fill:var(--signal)} .tint{fill:var(--hatch-tint-1)} .can{fill:var(--canvas)} .vio{fill:var(--accent-violet)}
+  .blk{rx:var(--radius-0)} .plate{rx:var(--radius-plate)}
+  .hl{stroke:var(--hatch);stroke-width:var(--stroke-hatch)}
+  .txt{position:absolute;left:48px;bottom:40px;max-width:440px}
+  .name{font-family:var(--font-serif);font-size:76px;line-height:.95;font-weight:400;letter-spacing:-.02em;color:var(--ink);margin:0}
+  .tag{font-size:14px;line-height:20px;color:var(--ink-2);margin:16px 0 0}
+</style>
+<div class="cover">
+  <svg class="art" width="480" height="320" viewBox="0 0 480 320">
+    <!-- blocks: data-2 128x256 slab (radius-0), signal 96x160 (radius-0), hatch-tint-1 160x192 plate (radius-plate), canvas 160x48, accent-violet 32x8 sliver
+         arrangement: one tall navy slab with satellites on a 16px (space-4) grid, the hatched plate bleeding off the right edge
+         pattern: diagonal hatching in hatch on the hatch-tint-1 plate, the README's "hatched, not coloured" second series and its printed-figure texture
+         scales: space-4 (16) pitch and gaps, space-8 (32) top inset, hatch pitch 8 = space-2, radius-0 and radius-plate -->
+    <defs><clipPath id="pc"><rect x="352" y="96" width="160" height="192" rx="6"/></clipPath></defs>
+    <rect class="navy blk" x="48" y="32" width="128" height="256"/>
+    <rect class="sig blk" x="192" y="128" width="96" height="160"/>
+    <rect class="can blk" x="192" y="64" width="144" height="48"/>
+    <rect class="vio blk" x="192" y="32" width="32" height="8"/>
+    <rect class="tint plate" x="352" y="96" width="160" height="192"/>
+    <g clip-path="url(#pc)">
+      <line class="hl" x1="352" y1="104" x2="360" y2="96"/><line class="hl" x1="352" y1="120" x2="376" y2="96"/><line class="hl" x1="352" y1="136" x2="392" y2="96"/><line class="hl" x1="352" y1="152" x2="408" y2="96"/><line class="hl" x1="352" y1="168" x2="424" y2="96"/><line class="hl" x1="352" y1="184" x2="440" y2="96"/><line class="hl" x1="352" y1="200" x2="456" y2="96"/><line class="hl" x1="352" y1="216" x2="472" y2="96"/><line class="hl" x1="352" y1="232" x2="488" y2="96"/><line class="hl" x1="352" y1="248" x2="504" y2="96"/><line class="hl" x1="352" y1="264" x2="520" y2="96"/><line class="hl" x1="352" y1="280" x2="536" y2="96"/><line class="hl" x1="352" y1="296" x2="552" y2="96"/><line class="hl" x1="352" y1="312" x2="568" y2="96"/><line class="hl" x1="352" y1="328" x2="584" y2="96"/><line class="hl" x1="352" y1="344" x2="600" y2="96"/><line class="hl" x1="352" y1="360" x2="616" y2="96"/><line class="hl" x1="352" y1="376" x2="632" y2="96"/><line class="hl" x1="352" y1="392" x2="648" y2="96"/><line class="hl" x1="352" y1="408" x2="664" y2="96"/>
+    </g>
+  </svg>
+  <div class="txt">
+    <p class="name">Physical<br>Intuitions</p>
+    <p class="tag">Calm, interactive reports on how physical and learning systems work.</p>
+  </div>
+</div>

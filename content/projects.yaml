@@ -1,0 +1,113 @@
+# Projects. `body` is Markdown.
+# Each project is a card on the home page and opens its own page. `hidden: true` leaves one out.
+# `images` are paths under content/; the first is the card picture and the big picture on its page.
+- id: uuv-rl
+  images: [img/uuv-scene-walls.jpg, img/uuv-scene-clutter.jpg, img/uuv-scene-pillars.jpg, img/uuv-dce-stages.png, img/uuv-rollout-walls.png, img/uuv-rollout-clutter.png]   # first one is the card picture
+  title: Mapless UUV navigation with sonar and depth images
+  where: Semester project, NTNU Trondheim
+  when: Autumn 2026
+  tags: [deep RL, underwater robotics, sensor fusion]
+  body: |
+    Deep reinforcement learning for mapless navigation of an unmanned underwater vehicle. A BlueROV2 learns
+    to reach goals through cluttered 3D water with a forward-looking sonar, a depth camera, or both, using a
+    recurrent policy trained in GPU-parallel simulation.
+
+    Fusion and memory help most where the way through is hidden above or below the vehicle: through walls
+    with vertically offset windows, fusing depth with sonar reaches 76 % success, against under 2 % for
+    sonar alone, and the recurrent actor beats a memoryless baseline by 44.5 percentage points.
+  links:
+    - {text: Report (PDF), href: "files/uuv-semester-report.pdf"}
+  clips:   # local videos, paths under content/
+    - {src: video/uuv-rollout-walls.mp4, poster: video/uuv-rollout-walls.jpg, label: "Walls with offset windows: the vehicle changes depth to line up with each window"}
+    - {src: video/uuv-rollout-clutter.mp4, poster: video/uuv-rollout-clutter.jpg, label: "Suspended 3D clutter, five subgoals"}
+
+- id: 3d-vision
+  images: [img/3dvision-pipeline.jpg, img/3dvision-segmentation.jpg, img/3dvision-velocity-head.jpg]   # first one is the card picture
+  title: 3D Vision
+  where: ETH Zürich
+  when: 2025–2026
+  tags: [Gaussian splatting, segmentation, PyTorch]
+  body: |
+    Trained a segmentation head on Meta's HOT3D dataset that labels each Gaussian splat as left hand,
+    right hand, the object being interacted with, or background. I also retrained the velocity head of
+    Neoverse with a semantically informed loss, to make reconstructed Gaussian splatting scenes more
+    physically realistic.
+  links:
+    - {text: Code, href: "https://github.com/lynet55/hands-on-neoverse"}
+    - {text: Poster, href: "https://drive.google.com/file/d/1z2gztXBNMtkFYrbP39shiPOY0RqmWC9E/view?usp=sharing"}
+
+- id: learning-cbfs
+  images: [img/cbf-maze.jpg]   # first one is the card picture
+  title: Learning control barrier functions
+  where: ETH Zürich
+  when: 2025–2026
+  tags: [safe control, CBF, imitation]
+  body: |
+    Trained a small MLP following Lars Lindemann's method for learning control barrier functions from
+    expert demonstrations, and extended it to a maze environment with the aim of a minimally intrusive CBF.
+  links:
+    - {text: Code, href: "https://github.com/lynet55/robotic-mpc?tab=readme-ov-file"}
+    - {text: Report, href: "https://drive.google.com/file/d/1-OlDuaI3FwM_WStgmcFHBfGJbF4lwtui/view?usp=sharing"}
+
+- id: robot-learning
+  title: Robot Learning
+  where: ETH Zürich
+  when: 2025–2026
+  tags: [RL, VLA, LeRobot]
+  body: |
+    Course work from an introduction to PyTorch and reinforcement learning up to Q-learning, DQN, PPO and
+    SAC. For the final project our team trained a SmolVLA vision-language-action model (LeRobot) to pick
+    up a banana and place it in a red, blue or yellow bowl.
+  links:
+    - {text: Homework 1 (PyTorch), href: "https://docs.google.com/presentation/d/1UkXvLn136pOalTrd8Jcp2t0M_xbHf3MRmhwZWKayXiE/edit?usp=sharing"}
+    - {text: Homework 2 (intro to RL), href: "https://docs.google.com/presentation/d/1wVpMFqpItcoDgo-cGg4tsqYyQsmnFP7j_NimoGQpDas/edit?usp=sharing"}
+    - {text: Homework 4 (Q-learning to SAC), href: "https://docs.google.com/presentation/d/1E0rhBGZ7vzjWYUuhFWilBbIjUxRGcsmXKgmttRFx3rM/edit?usp=sharing"}
+    - {text: LinkedIn post, href: "https://www.linkedin.com/posts/oscar-jauffret-153769407_smolvla-big-dreams-last-thursday-our-team-ugcPost-7465050232251142146-DcEy/"}
+
+- id: batch-mpc
+  images: [img/batch-mpc-framework.jpg]   # first one is the card picture
+  title: Batch simulation of a 6-DOF robot doing contactless surface following
+  where: Politecnico di Milano
+  when: 2025–2026
+  tags: [MPC, Acados, Pinocchio]
+  body: |
+    For Lorenzo Fagiano's *Numerical Optimization for Control* course I helped build a Python framework
+    for batch simulations of a 6-DOF industrial robot, based on
+    [Johan Ubbink's paper](https://www.paperhost.org/proceedings/controls/ECC24/files/0624.pdf) on
+    contactless surface following with acceleration limits using MPC. It uses our own kinematic model and
+    MPC formulation, [Acados](https://github.com/acados/acados) for the controller and
+    [Pinocchio](https://github.com/stack-of-tasks/pinocchio) for differential and inverse kinematics.
+  links:
+    - {text: Code, href: "https://github.com/lynet55/robotic-mpc?tab=readme-ov-file"}
+    - {text: Project site, href: "https://sites.google.com/view/robotic-mpc/start"}
+
+- id: revolve
+  images: [img/revolve-car.jpg, img/revolve-team.jpg, img/revolve-team-pit.jpg, img/revolve-data-platform.jpg, img/revolve-data-platform-2.jpg]   # first one is the card picture
+  title: Revolve NTNU, Formula Student
+  where: NTNU Trondheim
+  when: 2023–2025
+  tags: [CFD, HPC, data platforms]
+  body: |
+    Two years on [Revolve NTNU](https://www.revolve.no/about-us), full time alongside my studies, with
+    four Formula Student competitions in central Europe over two summers. The team won 1st overall at
+    Formula Student Netherlands 2024 and the Autonomous class overall in the Czech Republic the year after.
+
+    **Lead Data Engineer, 2024–2025.** Led a small group maintaining the team's internal analysis
+    platforms and designed a new real-time analysis platform, prototyped trackside on weekends through
+    the fall. Defended the Software category at the Engineering Design events in Austria, the Czech
+    Republic and Germany.
+
+    **Aerodynamic Engineer, 2023–2024.** Researched racecar aerodynamics, designed parts in CAD and ran
+    full-car CFD on one of Norway's largest HPC systems: several hundred hours of work and hundreds of
+    thousands of CPU hours. We produced the aero package for the 2024 car and spent the spring
+    manufacturing the carbon fibre parts.
+  video: Lks7u0skP6U
+
+- id: slam-review
+  title: "Paper review: SfM + VIO SLAM"
+  where: Talk
+  tags: [SLAM, review]
+  body: |
+    Slides from a paper review on combining structure from motion with visual-inertial odometry for SLAM.
+  links:
+    - {text: Slides, href: "https://docs.google.com/presentation/d/1PKtpiZxH8a_AKNUJEcFvGXZJ5PulDWEFTrnY5zxMxEk/edit?usp=sharing"}

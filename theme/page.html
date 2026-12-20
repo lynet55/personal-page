@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+{{CSS}}</style>
+</head>
+<body class="page {{PAGECLASS}}">
+<header class="top"><div class="top-in"><a class="brand" href="{{HOME}}">{{LOGO}}{{SITE}}</a>{{NAV}}</div></header>
+<div class="shell solo">
+  <main>
+{{BODY}}
+  </main>
+</div>
+<footer class="bottom">{{FOOTER}}</footer>
+<script>
+(function(){var f=function(){document.body.classList.toggle('scrolled',window.scrollY>200);};window.addEventListener('scroll',f,{passive:true});f();})();
+</script>
+</body>
+</html>

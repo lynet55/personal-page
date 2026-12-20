@@ -1,0 +1,10 @@
+model,panel,value,ylabel
+Ours,Hangar,92,Success (%)
+Ours,Downtown,84,Success (%)
+Ours,Training,79,Success (%)
+VAE,Hangar,89,Success (%)
+VAE,Downtown,83,Success (%)
+VAE,Training,73,Success (%)
+Baseline,Hangar,50,Success (%)
+Baseline,Downtown,38,Success (%)
+Baseline,Training,65,Success (%)
