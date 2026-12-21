@@ -64,7 +64,15 @@
   function all(n){return document.querySelectorAll('[data-sn="'+n+'"]');}
   document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('[data-sn]');if(!t)return;document.body.classList.add('sn-hover');all(t.dataset.sn).forEach(function(x){x.classList.add('on');});});
   document.addEventListener('mouseout',function(e){var t=e.target.closest&&e.target.closest('[data-sn]');if(!t)return;document.body.classList.remove('sn-hover');all(t.dataset.sn).forEach(function(x){x.classList.remove('on');});});
-  function lay(){var prev=-1e9;document.querySelectorAll('.sn-col').forEach(function(c){c.style.marginTop='';if(getComputedStyle(c).position!=='absolute')return;var r=c.getBoundingClientRect(),top=r.top+scrollY;if(top<prev+12){c.style.marginTop=(prev+12-top)+'px';}prev=c.getBoundingClientRect().bottom+scrollY;});}
+  /* stack margin notes without overlapping each other, and push a wide picture, video or figure row down below any note that would run into it */
+  function lay(){var prev=-1e9,wide=[].slice.call(document.querySelectorAll('.phero-row,.pclips,.pfigs,.pimgs,.vid,.pager'));
+    wide.forEach(function(w){w.style.marginTop='';});
+    var cols=[].slice.call(document.querySelectorAll('.sn-col'));
+    cols.forEach(function(c){c.style.marginTop='';});
+    if(!cols.length||getComputedStyle(cols[0]).position!=='absolute')return;
+    cols.forEach(function(c){var r=c.getBoundingClientRect(),top=r.top+scrollY;if(top<prev+12){c.style.marginTop=(prev+12-top)+'px';r=c.getBoundingClientRect();}prev=r.bottom+scrollY;});
+    wide.forEach(function(w){var b=w.getBoundingClientRect(),need=0;cols.forEach(function(c){var r=c.getBoundingClientRect();if(r.left<b.right+24&&r.right>b.left&&r.top<b.top+8&&r.bottom+24>b.top)need=Math.max(need,r.bottom+24-b.top);});
+      if(need>0){w.style.marginTop=(parseFloat(getComputedStyle(w).marginTop)+need)+'px';}});}
   addEventListener('load',lay);addEventListener('resize',lay);if(document.fonts)document.fonts.ready.then(lay);
 })();
 </script>
