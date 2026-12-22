@@ -115,6 +115,7 @@ def md_inline(text, store):
 
 def build_post(post_dir, cfg, out_dir=None, parts=False):
     """parts=True returns the rendered body and figure specs instead of writing a page (used by project pages)."""
+    want_parts = parts  # `parts` is reused below for the section split
     post_dir = Path(post_dir).resolve()
     src = (post_dir / "post.md").read_text(encoding="utf-8")
     meta = {}
@@ -312,7 +313,7 @@ def build_post(post_dir, cfg, out_dir=None, parts=False):
     intro = f'<p class="lede">{refs(md_inline(meta["summary"], math))}</p>' if meta.get("summary") else ""
     byline = " &middot; ".join(html.escape(str(x)) for x in (meta.get("date"), meta.get("author") or cfg.get("author")) if x)
 
-    if parts:
+    if want_parts:
         return {"body": restore_math(body, math), "specs": specs}
     page = (THEME / "template.html").read_text(encoding="utf-8")
     fill = {
